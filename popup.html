@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Form Auto Filler</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Auto Filler</h1>
+      </header>
+
+      <div class="form-group">
+        <label for="jsonInput">回答JSON (キーバリュー形式)</label>
+        <textarea
+          id="jsonInput"
+          placeholder='{"問1": "ア", "問2": "イ"}'
+          spellcheck="false"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="accuracy">正答率</label>
+        <div class="slider-container">
+          <input type="range" id="accuracy" min="0" max="100" value="100" />
+          <span class="accuracy-display"
+            ><span id="accuracyValue">100</span>%</span
+          >
+        </div>
+      </div>
+
+      <button id="executeBtn">自動入力実行</button>
+      <div id="status" class="status">待機中...</div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
